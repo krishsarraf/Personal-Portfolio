@@ -1,0 +1,57 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-heading: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --brutal-paper: #F4F0E6;
+  --brutal-surface: #FFFFFF;
+  --brutal-ink: #111111;
+  --brutal-accent: #FEF08A;
+  --brutal-cobalt: #2563EB;
+}
+
+html.dark {
+  --brutal-paper: #121520;
+  --brutal-surface: #1B2030;
+  --brutal-ink: #F5F2EB;
+  --brutal-accent: #FEF08A;
+  --brutal-cobalt: #3B82F6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--brutal-paper);
+  color: var(--brutal-ink);
+  overflow-x: hidden;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+::selection {
+  background-color: #FEF08A;
+  color: #111111;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 600px) {
+  .cards {
+    display: flex;
+    flex-direction: column;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+}
